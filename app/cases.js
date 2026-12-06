@@ -1,0 +1,6 @@
+export const cases=[
+ {name:'首次报价',tag:'发货与到货',draft:'We can deliver all 80 chairs in two weeks.',facts:'80 把餐椅库存已确认。仓库预计两周内发货，送达日期尚未确认。',quote:'deliver all 80 chairs in two weeks',reason:'仓库给出的是预计发货时间。客户可能把 deliver 理解成货物将在两周内送达。',before:'我可以按两周内到货安排收货。',after:'两周是预计发货时间，实际到货日还待确认。',rewrite:'All 80 chairs are in stock. We expect to dispatch them within two weeks. The delivery date has not yet been confirmed.'},
+ {name:'发货前改款',tag:'请求与执行',draft:'No problem, we have changed the window-side chairs to black.',facts:'80 把餐椅已装箱。客户提出靠窗餐椅改黑色，数量待确认，仓库尚未确认能否拦截。',quote:'we have changed',reason:'仓库还没确认能否拦截，而完成时会让买家认为已经改款。',before:'靠窗的餐椅已经改成黑色。',after:'卖家收到了改款请求，数量和仓库执行状态仍待确认。',rewrite:'We have received your request to change the window-side chairs to black. Could you confirm the quantity? The chairs are already packed, and the warehouse has not confirmed whether the change is still possible.'},
+ {name:'运输延误',tag:'预计与保证',draft:'Your shipment will arrive on Friday.',facts:'原定到货计划已延误。承运商尚未确认新的到货时间。',quote:'will arrive on Friday',reason:'承运商尚未确认新日期，原稿却给出了确定的星期五。',before:'我可以约好星期五收货。',after:'原计划延误，承运商尚未确认新日期。',rewrite:'Your shipment has been delayed. The carrier has not yet confirmed a revised delivery date.'}
+];
+export function example(c){return {issues:[{quote:c.quote,reason:c.reason}],before:c.before,after:c.after,rewrite:c.rewrite}}
